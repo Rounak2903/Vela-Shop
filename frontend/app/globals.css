@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0B0B0D;
+    color: #F5F1E8;
+  }
+}
+
+/* Signature element: the gold thread — an underline that draws itself on hover,
+   used across nav links, category tabs, and the footer. It is the one recurring
+   motion in the whole site, echoing a tailor's measuring thread. */
+.gold-thread {
+  position: relative;
+  display: inline-block;
+}
+.gold-thread::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: #C9A227;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.gold-thread:hover::after,
+.gold-thread.active::after {
+  transform: scaleX(1);
+}
+
+.fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .gold-thread::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+::selection {
+  background: #C9A227;
+  color: #0B0B0D;
+}
+
+/* slim scrollbar, fits the editorial feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #2B2824;
+  border-radius: 0;
+}
